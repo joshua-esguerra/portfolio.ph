@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joshua Esguerra | Virtual Assistant</title>
+<meta name="claude:search" content="Portfolio website of Joshua Esguerra, a Quezon City-based Virtual Assistant offering email and calendar management, data entry, online research, customer communication, and admin support. Shows experience, certifications, skills, and contact details for remote VA hiring.">
+<meta name="description" content="Joshua Esguerra, Virtual Assistant based in Quezon City, Philippines. Email and calendar management, data entry, research, and customer communication.">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #5f6368;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f2;
+    --border: #e3e1dc;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141516;
+      --surface: #1c1d1f;
+      --text: #ececec;
+      --muted: #a3a6ab;
+      --accent: #5eead4;
+      --accent-soft: #1b2e2c;
+      --border: #2c2e31;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141516;
+    --surface: #1c1d1f;
+    --text: #ececec;
+    --muted: #a3a6ab;
+    --accent: #5eead4;
+    --accent-soft: #1b2e2c;
+    --border: #2c2e31;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header.site {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+  }
+  header.site .wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 60px; flex-wrap: wrap; gap: 8px;
+  }
+  .brand { font-weight: 700; color: var(--text); }
+  nav a { margin-left: 18px; color: var(--muted); font-size: 0.95rem; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  .hero { padding: 80px 0 56px; }
+  .eyebrow {
+    display: inline-block; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600;
+    border: 1px solid var(--accent); color: var(--accent); background: transparent;
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:hover { text-decoration: none; opacity: 0.9; }
+  .btn.primary, .btn.primary:hover { color: #fff; }
+  .btn.primary { color: #0b1f1d; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) .btn.primary { color: #fff; }
+  }
+
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 1.6rem; margin: 0 0 24px; letter-spacing: -0.01em; }
+  h3 { font-size: 1.1rem; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+  }
+  .card ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+  .card li { margin-bottom: 6px; }
+
+  .timeline .job { border-left: 2px solid var(--accent); padding: 4px 0 28px 20px; position: relative; }
+  .timeline .job::before {
+    content: ""; position: absolute; left: -6px; top: 10px; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--accent);
+  }
+  .timeline .job:last-child { padding-bottom: 0; }
+  .timeline .job ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+  .timeline .job li { margin-bottom: 6px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--surface); border: 1px solid var(--border); padding: 6px 12px;
+    border-radius: 999px; font-size: 0.9rem;
+  }
+
+  .about p { color: var(--muted); max-width: 720px; margin: 0 0 14px; }
+
+  .contact-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 32px; text-align: center;
+  }
+  .contact-box p { color: var(--muted); margin: 0 0 20px; }
+  .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-align: center; border-top: 1px solid var(--border); }
+
+  .overflow-x { overflow-x: auto; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 56px 0 40px; }
+    nav a { margin-left: 12px; font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <span class="brand">Joshua Esguerra</span>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow">Available for Remote Work</span>
+    <h1>Joshua Esguerra</h1>
+    <p class="lead">Virtual Assistant with nearly five years of experience in email and calendar management, data entry, online research, and client communication. Organized, detail-oriented, and dependable with deadlines.</p>
+    <div class="cta">
+      <a class="btn primary" href="#contact">Get in Touch</a>
+      <a class="btn" href="#experience">View Experience</a>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>I have built a strong background across three companies in content review, customer support, and insurance processing. I have handled high volumes of tasks, met strict quality and turnaround deadlines, and communicated clearly in writing with clients.</p>
+    <p>I am detail-oriented, quick to learn, and adaptable. I bring those strengths to a remote setup, where clear written communication and careful follow-through matter most.</p>
+    <p>Based in Quezon City, Philippines. Bachelor of Science in Information Technology, Quezon City University – San Bartolome (2021–2025).</p>
+  </section>
+
+  <section id="services">
+    <h2>What I Can Do for You</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Email &amp; Calendar Management</h3>
+        <ul>
+          <li>Inbox organization and triage</li>
+          <li>Drafting and replying to client email</li>
+          <li>Scheduling and calendar coordination</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Data Entry &amp; Research</h3>
+        <ul>
+          <li>Fast, accurate typing (50 WPM)</li>
+          <li>Logging and updating records</li>
+          <li>Online research and information gathering</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Customer &amp; Client Support</h3>
+        <ul>
+          <li>Written and chat-based customer communication</li>
+          <li>Resolving concerns with care and accuracy</li>
+          <li>Ticketing systems and basic IT troubleshooting</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Admin &amp; Office Tasks</h3>
+        <ul>
+          <li>Microsoft Outlook, Excel, and Office documents</li>
+          <li>Managing multiple accounts and deadlines</li>
+          <li>Remote collaboration</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+
+      <div class="job">
+        <h3>Insurance Associate Service Delivery, ReSource Pro</h3>
+        <p class="meta">July 2025 – October 2026</p>
+        <ul>
+          <li>Process high volumes of non-life insurance tasks in Property &amp; Casualty and Benefits using Applied EPIC, with consistent accuracy.</li>
+          <li>Meet strict quality, quantity, and turnaround-time deadlines.</li>
+          <li>Handle client communication via email and propose practical solutions to keep data workflows running smoothly.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Customer Service Representative, VXI</h3>
+        <p class="meta">July 2024 – March 2025</p>
+        <ul>
+          <li>Logged and updated customer records across a high volume of daily interactions with fast, accurate typing.</li>
+          <li>Resolved customer concerns through written and chat-based communication with careful attention to data accuracy.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Content Moderator, Accenture</h3>
+        <p class="meta">September 2021 – April 2024</p>
+        <ul>
+          <li>Reviewed developers' Play Store apps against user-experience standards.</li>
+          <li>Provided client feedback and ratings on adjustments needed for a better user experience.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Service Desk Analyst (IT) Intern, Social Security System</h3>
+        <p class="meta">2024 – 2025</p>
+        <ul>
+          <li>On-the-job training in IT service desk support.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills &amp; Certifications</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Core Skills</h3>
+        <div class="tags" style="margin-top:12px">
+          <span class="tag">Email Management</span>
+          <span class="tag">Calendar Coordination</span>
+          <span class="tag">Data Entry</span>
+          <span class="tag">Online Research</span>
+          <span class="tag">Customer Service</span>
+          <span class="tag">Ticketing Systems</span>
+          <span class="tag">Basic IT Troubleshooting</span>
+          <span class="tag">Active Listening</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Tools</h3>
+        <div class="tags" style="margin-top:12px">
+          <span class="tag">Microsoft Outlook</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Microsoft Office</span>
+          <span class="tag">Applied EPIC</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Certifications &amp; Training</h3>
+        <ul>
+          <li>Executive Assistant Training, Skill Sphere (2026)</li>
+          <li>Maintenance Coordination Masterclass, Skill Sphere (2026)</li>
+          <li>Property Management Training, Skill Sphere (2026)</li>
+          <li>Spanish Foreign Language, Learn with Mich Language Training Center (2026)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let's Work Together</h2>
+    <div class="contact-box">
+      <p>I'm open to remote Virtual Assistant opportunities. Send me a message and I'll get back to you promptly.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:joshuaesguerra43@yahoo.com">joshuaesguerra43@yahoo.com</a>
+        <a class="btn" href="tel:+639123241006">+63 912 324 1006</a>
+      </div>
+      <p style="margin-top:16px;font-size:0.9rem">Quezon City, Philippines</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Joshua Esguerra. Virtual Assistant.</div>
+</footer>
+
+</body>
+</html>
